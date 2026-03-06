@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+html{
+  direction: rtl;
+   font-family: "Cairo", sans-serif!important;
+}
+section {
+  background-color:#3c6465;
+  background-size:cover ;
+  background-position: center;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  
+}
+.container{
+  background: #332a224e;
+  padding: 30px 25px;
+  backdrop-filter: blur(10px);
+  border-radius: 7px;
+  border: 1px solid #b3b0b0;
+}
+
+/*select-region */
+.MuiOutlinedInput-notchedOutline{
+border-color: bisque !important;
+}
+.MuiSvgIcon-root {
+  color: rgb(201, 204, 207)!important;
+}
+
+
