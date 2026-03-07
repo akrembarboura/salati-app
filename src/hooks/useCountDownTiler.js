@@ -62,7 +62,7 @@ export const useCountDownTimer = (timings) => {
   };
 
   useEffect(() => {
-    if (!timings || !timings["Fajr"]) return; // wait until timings are loaded
+    if (!timings || !timings["Fajr"]) return;
 
     const interval = setInterval(() => {
       const nextPrayerTime = getNextPrayer();
@@ -79,7 +79,7 @@ export const useCountDownTimer = (timings) => {
       setCountdown(`${hours}:${minutes}:${seconds}`);
     }, 1000);
 
-    return () => clearInterval(interval); // cleanup on unmount
+    return () => clearInterval(interval); 
   }, [timings]);
 
   return { nextPrayer, countdown };

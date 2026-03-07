@@ -38,7 +38,7 @@ const { nextPrayer, countdown } = useCountDownTimer(timings);
         </Grid>
 
         <Grid item xs={6}>
-          <h4 style={{ color: "white" }}>{nextPrayer.name}</h4>
+          <h4 style={{ color: "white" }}>الصلاة القادمة:{nextPrayer.name}</h4>
 <h4 style={{ fontSize: "20px", fontWeight: "bold", color: "#FFD700" }}>
   {countdown}
 </h4>
