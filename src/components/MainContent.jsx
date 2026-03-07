@@ -70,6 +70,7 @@ const { nextPrayer, countdown } = useCountDownTimer(timings);
               name={prayer.name}
               time={prayer.time}
               image={prayer.image}
+              isNext={prayer.key === nextPrayer?.key}
           
             />
           ))}
@@ -97,7 +98,9 @@ const { nextPrayer, countdown } = useCountDownTimer(timings);
           </Select>
         </FormControl>
       </Stack>
+
     </div>
+    
   );
 };
 

@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -9,7 +8,7 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   direction: rtl;
   min-height: 100vh;
-  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  background: linear-gradient(160deg, #0a1628 0%, #0e2240 40%, #0a3320 100%);
 }
 
 /* ===== CONTAINER ===== */
@@ -18,22 +17,42 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: clamp(12px, 3vw, 40px);
+  position: relative;
+}
+
+/* Subtle geometric overlay on the whole page */
+.container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74, 222, 128, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 222, 128, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* ===== HEADER SECTION ===== */
 .container h2 {
-  color: #d2d1cc;
+  color: #94a3b8;
   font-size: clamp(14px, 2.5vw, 22px);
   white-space: nowrap;
+  letter-spacing: 0.05em;
 }
 
 .container h3 {
   font-size: clamp(14px, 2.5vw, 20px);
   margin-top: 6px;
+  background: linear-gradient(135deg, #ffffff 30%, #4ade80);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .container h4 {
   font-size: clamp(13px, 2vw, 18px);
+  color: #e2e8f0;
 }
 
 /* ===== PRAYER CARDS STACK ===== */
@@ -50,30 +69,59 @@ body {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
   flex-shrink: 0;
+
+  /* Glassmorphism */
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .prayer-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(74, 222, 128, 0.25);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+/* Active / current prayer card */
+.prayer-card.active {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 163, 74, 0.1));
+  border: 1.5px solid #22c55e;
+  box-shadow:
+    0 8px 32px rgba(34, 197, 94, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .prayer-card img {
   width: 100%;
   height: clamp(80px, 12vw, 140px);
   object-fit: cover;
+  /* Tint images to match the dark green theme */
+  filter: brightness(0.85) saturate(0.9) hue-rotate(10deg);
 }
 
 .prayer-card .prayer-name {
   font-size: clamp(12px, 1.8vw, 16px);
   font-weight: bold;
-  color: white;
+  color: #e2e8f0;
   padding: 6px 4px 2px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.prayer-card.active .prayer-name {
+  color: #4ade80;
 }
 
 .prayer-card .prayer-time {
   font-size: clamp(11px, 1.6vw, 15px);
-  color: #FFD700;
+  color: #4ade80;
   padding-bottom: 8px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
 }
 
 /* ===== SELECT ===== */
@@ -82,7 +130,7 @@ body {
 }
 
 .MuiInputLabel-root {
-  color: #d2d1cc !important;
+  color: #94a3b8 !important;
   font-size: clamp(13px, 2vw, 16px) !important;
   right: 14px !important;
   left: auto !important;
@@ -90,20 +138,27 @@ body {
 }
 
 .MuiSelect-select {
-  color: white !important;
+  color: #e2e8f0 !important;
+  background: rgba(255, 255, 255, 0.04) !important;
 }
 
 .MuiOutlinedInput-notchedOutline {
-  border-color: rgba(255, 255, 255, 0.4) !important;
+  border-color: rgba(74, 222, 128, 0.25) !important;
 }
 
 .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
-  border-color: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(74, 222, 128, 0.6) !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #22c55e !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
 }
 
 /* ===== DIVIDER ===== */
 .MuiDivider-root {
   margin-top: clamp(10px, 2vw, 20px) !important;
+  border-color: rgba(74, 222, 128, 0.15) !important;
 }
 
 /* ===== BREAKPOINTS ===== */
@@ -121,7 +176,6 @@ body {
     padding: 12px 10px;
   }
 
-  /* Stack header vertically on small screens */
   .MuiGrid-container {
     flex-direction: column !important;
   }
@@ -132,7 +186,6 @@ body {
     padding-top: 8px !important;
   }
 
-  
   .MuiStack-root[style] {
     justify-content: center !important;
   }
