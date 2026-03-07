@@ -10,6 +10,7 @@ import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 
 import PrayerCard from "./Prayer";
+import { useCountDownTimer } from "../hooks/useCountDownTiler";
 
 import { tunisianCities } from "../constants/cities";
 import { prayerConfig } from "../constants/prayers";
@@ -19,7 +20,7 @@ import { useClock } from "../hooks/useClock";
 const MainContent = () => {
   const [city, setCity] = useState({ name: "Tunis", ar: "تونس" });
   const today = useClock();
-  const { timings, isLoading, error } = usePrayerTimes(city.name); // ✅ uses English name
+  const { timings, isLoading, error } = usePrayerTimes(city.name);
 
   const prayers = useMemo(
     () => prayerConfig.map((p) => ({ ...p, time: timings[p.key] })),
@@ -27,7 +28,7 @@ const MainContent = () => {
   );
 
 
-
+const { nextPrayer, countdown } = useCountDownTimer(timings);
   return (
     <div className="container">
       <Grid container spacing={2}>
@@ -37,14 +38,11 @@ const MainContent = () => {
         </Grid>
 
         <Grid item xs={6}>
-          <h3 style={{ color: "#d2d1cc" }}>الصلاة القادمة:</h3>
-        
-            <>
-              <h4 style={{ color: "white" }}>{}</h4>
-              <h4 style={{ fontSize: "20px", fontWeight: "bold", color: "#FFD700" }}>
-                {}
-              </h4>
-            </>
+          <h4 style={{ color: "white" }}>{nextPrayer.name}</h4>
+<h4 style={{ fontSize: "20px", fontWeight: "bold", color: "#FFD700" }}>
+  {countdown}
+</h4>
+    
       
         </Grid>
       </Grid>
@@ -81,7 +79,7 @@ const MainContent = () => {
       {/* City Select */}
       <Stack direction="row" justifyContent="center" style={{ marginTop: "40px" }}>
         <FormControl style={{ width: "200px" }}>
-          <InputLabel>اختر المدينة</InputLabel>
+          <InputLabel  >اختر المدينة</InputLabel>
           <Select
             style={{ color: "white" }}
             value={city.name}
