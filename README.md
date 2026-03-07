@@ -11,7 +11,8 @@
 
 ##  Preview
 
-> <img width="946" height="848" alt="image" src="https://github.com/user-attachments/assets/d2326c42-c54e-4a0d-9ad6-bfc309e8900e" />
+><img width="1875" height="851" alt="image" src="https://github.com/user-attachments/assets/abfe7c2b-08a7-41a4-acbb-93464ca25c3d" />
+
 
 
 ---
