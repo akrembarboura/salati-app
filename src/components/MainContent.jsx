@@ -19,7 +19,7 @@ import { useClock } from "../hooks/useClock";
 const MainContent = () => {
   const [city, setCity] = useState({ name: "Tunis", ar: "تونس" });
   const today = useClock();
-  const { timings, isLoading, error } = usePrayerTimes(city.name);
+  const { timings, isLoading, error } = usePrayerTimes(city.name); // ✅ uses English name
 
   const prayers = useMemo(
     () => prayerConfig.map((p) => ({ ...p, time: timings[p.key] })),
@@ -53,7 +53,7 @@ const MainContent = () => {
 
       {/* Loading / Error / Cards */}
       {isLoading ? (
-        <h3 style={{ color: "white", textAlign: "center", marginTop: "50px" }}>
+        <h3 style={{ color: "black", textAlign: "center", marginTop: "50px" }}>
           جاري التحميل...
         </h3>
       ) : error ? (

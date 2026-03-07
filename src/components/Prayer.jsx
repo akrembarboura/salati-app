@@ -7,28 +7,50 @@ export default function PrayerCard({ name, time, image }) {
   return (
     <Card
       sx={{
-        width: "200px",
-        transition: "0.3s",
-          borderRadius: "9",
-       
+        width: { xs: "28vw", sm: "160px", md: "180px" },
+        minWidth: { xs: "90px", sm: "120px" },
+        maxWidth: "200px",
+        borderRadius: "16px",
+        background: "linear-gradient(180deg, #1e3a5f 0%, #0f2740 100%)",
+        transition: "transform 0.2s ease, box-shadow 0.2s ease",
+        cursor: "pointer",
         "&:hover": {
-          transform: "scale(1.05)",
-          boxShadow: "0 10px 25px rgba(0,0,0,0.4)",
+          transform: "translateY(-5px)",
+          boxShadow: "0 10px 25px rgba(0,0,0,0.5)",
         },
       }}
     >
       <CardMedia
-        sx={{ height: 90 }}
+        sx={{
+          height: { xs: "70px", sm: "90px", md: "110px" },
+          objectFit: "cover",
+        }}
         image={image}
         title={name}
       />
 
-      <CardContent>
-        <Typography gutterBottom variant="h5">
+      <CardContent sx={{ padding: { xs: "6px 8px", sm: "10px 12px" }, "&:last-child": { paddingBottom: "10px" } }}>
+        <Typography
+          gutterBottom
+          sx={{
+            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+            fontWeight: "bold",
+            color: "white",
+            textAlign: "center",
+            margin: 0,
+          }}
+        >
           {name}
         </Typography>
 
-        <Typography variant="body1">
+        <Typography
+          sx={{
+            fontSize: { xs: "11px", sm: "13px", md: "15px" },
+            color: "#FFD700",
+            textAlign: "center",
+            fontWeight: "600",
+          }}
+        >
           {time}
         </Typography>
       </CardContent>

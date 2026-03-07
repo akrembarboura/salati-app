@@ -1,37 +1,156 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
-*{
-  padding: 0;
-  margin: 0;
+
+* {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-html{
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   direction: rtl;
-   font-family: "Cairo", sans-serif!important;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
 }
-section {
-  background-color:#3c6465;
-  background-size:cover ;
-  background-position: center;
-  height: 100vh;
-  width: 100vw;
-  display: flex;
-  align-items: center;
+
+/* ===== CONTAINER ===== */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 40px);
+}
+
+/* ===== HEADER SECTION ===== */
+.container h2 {
+  color: #d2d1cc;
+  font-size: clamp(14px, 2.5vw, 22px);
+  white-space: nowrap;
+}
+
+.container h3 {
+  font-size: clamp(14px, 2.5vw, 20px);
+  margin-top: 6px;
+}
+
+.container h4 {
+  font-size: clamp(13px, 2vw, 18px);
+}
+
+/* ===== PRAYER CARDS STACK ===== */
+.MuiStack-root {
+  gap: clamp(8px, 2vw, 16px) !important;
+}
+
+/* ===== PRAYER CARD ===== */
+.prayer-card {
+  width: clamp(100px, 15vw, 160px);
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.prayer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.prayer-card img {
+  width: 100%;
+  height: clamp(80px, 12vw, 140px);
+  object-fit: cover;
+}
+
+.prayer-card .prayer-name {
+  font-size: clamp(12px, 1.8vw, 16px);
+  font-weight: bold;
+  color: white;
+  padding: 6px 4px 2px;
+}
+
+.prayer-card .prayer-time {
+  font-size: clamp(11px, 1.6vw, 15px);
+  color: #FFD700;
+  padding-bottom: 8px;
+}
+
+/* ===== SELECT ===== */
+.MuiFormControl-root {
+  width: clamp(150px, 40vw, 220px) !important;
+}
+
+.MuiInputLabel-root {
+  color: #d2d1cc !important;
+  font-size: clamp(13px, 2vw, 16px) !important;
+  right: 14px !important;
+  left: auto !important;
+  transform-origin: right !important;
+}
+
+.MuiSelect-select {
+  color: white !important;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* ===== DIVIDER ===== */
+.MuiDivider-root {
+  margin-top: clamp(10px, 2vw, 20px) !important;
+}
+
+/* ===== BREAKPOINTS ===== */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .prayer-card {
+    width: clamp(90px, 18vw, 140px);
+  }
+}
+
+/* Mobile landscape */
+@media (max-width: 600px) {
+  .container {
+    padding: 12px 10px;
+  }
+
+  /* Stack header vertically on small screens */
+  .MuiGrid-container {
+    flex-direction: column !important;
+  }
+
+  .MuiGrid-item {
+    max-width: 100% !important;
+    flex-basis: 100% !important;
+    padding-top: 8px !important;
+  }
+
   
-}
-.container{
-  background: #332a224e;
-  padding: 30px 25px;
-  backdrop-filter: blur(10px);
-  border-radius: 7px;
-  border: 1px solid #b3b0b0;
+  .MuiStack-root[style] {
+    justify-content: center !important;
+  }
+
+  .prayer-card {
+    width: calc(30% - 8px);
+    min-width: 90px;
+  }
 }
 
-/*select-region */
-.MuiOutlinedInput-notchedOutline{
-border-color: bisque !important;
-}
-.MuiSvgIcon-root {
-  color: rgb(201, 204, 207)!important;
-}
+/* Mobile portrait */
+@media (max-width: 400px) {
+  .prayer-card {
+    width: calc(45% - 6px);
+  }
 
-
+  .container h2,
+  .container h3 {
+    font-size: 13px;
+  }
+}
