@@ -42,6 +42,27 @@ const { nextPrayer, countdown } = useCountDownTimer(timings);
 <h4 style={{ fontSize: "20px", fontWeight: "bold", color: "#FFD700" }}>
   {countdown}
 </h4>
+   {/* City Select */}
+      <Stack direction="row" justifyContent="flex-start" style={{ marginTop: "40px" }}>
+        <FormControl style={{ width: "200px" }}>
+          <InputLabel  >اختر المدينة</InputLabel>
+          <Select
+            style={{ color: "white" }}
+            value={city.name}
+            label="City"
+            onChange={(e) => {
+              const selected = tunisianCities.find((c) => c.name === e.target.value);
+              setCity(selected);
+            }}
+          >
+            {tunisianCities.map((c) => (
+              <MenuItem key={c.name} value={c.name}>
+                {c.ar}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </Stack>
     
       
         </Grid>
@@ -51,12 +72,13 @@ const { nextPrayer, countdown } = useCountDownTimer(timings);
 
       {/* Loading / Error / Cards */}
       {isLoading ? (
-        <h3 style={{ color: "black", textAlign: "center", marginTop: "50px" }}>
-          جاري التحميل...
-        </h3>
+       <h3 style={{ color: "#4ade80", textAlign: "center",justifyContent :"center", marginTop: "50px" }}>
+    ⏳ جاري التحميل...
+  </h3>
       ) : error ? (
         <h3 style={{ color: "red", textAlign: "center", marginTop: "50px" }}>{error}</h3>
       ) : (
+        
         <Stack
           direction="row"
           justifyContent="space-around"
@@ -77,27 +99,7 @@ const { nextPrayer, countdown } = useCountDownTimer(timings);
         </Stack>
       )}
 
-      {/* City Select */}
-      <Stack direction="row" justifyContent="center" style={{ marginTop: "40px" }}>
-        <FormControl style={{ width: "200px" }}>
-          <InputLabel  >اختر المدينة</InputLabel>
-          <Select
-            style={{ color: "white" }}
-            value={city.name}
-            label="City"
-            onChange={(e) => {
-              const selected = tunisianCities.find((c) => c.name === e.target.value);
-              setCity(selected);
-            }}
-          >
-            {tunisianCities.map((c) => (
-              <MenuItem key={c.name} value={c.name}>
-                {c.ar}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-      </Stack>
+   
 
     </div>
     
